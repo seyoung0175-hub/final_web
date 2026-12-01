@@ -17,21 +17,22 @@ router.route('/reg')
     let dbConn = require('../db/dbConnect');
     // 사용자 존재 여부 조회
     try{
-        let sql = `select * from user where userid='${userid}'`;
-        let [rows] = await dbConn.query(sql);
+        const sql = 'select userid from user where userid = ?';
+        const [rows] = await dbConn.execute(sql, [userid]);
         if( rows.length > 0 ) {
             console.error('중복 아이디');
             return res.render('register_res', {error: true, msg: '이미 사용중인 아이디 입니다.'});
-        } catch(err){
+        }
+    } catch(err){
         console.error('select 쿼리 실행 오류 발생:', err);
         return res.status(400).send('쿼리 실행 오류');
-        }
+    }
     // 사용자 추가
     try{
-        let sql = `insert into user values('${userid}', password('${passwd}'), '${name}', '${email}', now())`;
-        let [results] = await dbConn.query(sql);
-        console.log('사용자 등록 성공', results);
-        return results.render('register_res', {error: false, name: name});
+        const sql = 'insert into user values (?, password(?), ?, ?, now())';
+        const [result] = await dbConn.execute(sql, [userid, passwd, name, email]);
+        console.log('사용자 등록 성공', result);
+        return res.render('register_res', {error: false, name: name});
 
     } catch(err){
         console.error('쿼리 실행 오류:', err);
