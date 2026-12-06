@@ -1,43 +1,71 @@
-// express module 불러오기
 const express = require('express');
-// 라우터 생성
+const dbConn = require('../db/dbConnect');
 const router = express.Router();
-// 라우팅 설정
+
 router.route('/reg')
-.get((req,res)=>{
-    res.render('register');
-})
-.post(async(req,res)=>{
-    // post data 가져오기
-    const {userid, passwd, name, email} = req.body;
-    if( !userid || !passwd || !name || !email) {
+.get((req, res) => res.render('register'))
+.post(async (req, res) => {
+    const { userid, passwd, name, email } = req.body ?? {};
+    if (![userid, passwd, name, email].every(value => typeof value === 'string' && value.trim())) {
         return res.status(400).send('필수값이 입력되지 않았습니다.');
     }
-    // mysql 연결 불러오기
-    let dbConn = require('../db/dbConnect');
-    // 사용자 존재 여부 조회
-    try{
-        const sql = 'select userid from user where userid = ?';
-        const [rows] = await dbConn.execute(sql, [userid]);
-        if( rows.length > 0 ) {
-            console.error('중복 아이디');
-            return res.render('register_res', {error: true, msg: '이미 사용중인 아이디 입니다.'});
-        }
-    } catch(err){
-        console.error('select 쿼리 실행 오류 발생:', err);
-        return res.status(400).send('쿼리 실행 오류');
-    }
-    // 사용자 추가
-    try{
-        const sql = 'insert into user values (?, password(?), ?, ?, now())';
-        const [result] = await dbConn.execute(sql, [userid, passwd, name, email]);
-        console.log('사용자 등록 성공', result);
-        return res.render('register_res', {error: false, name: name});
 
-    } catch(err){
-        console.error('쿼리 실행 오류:', err);
-        return res.status(400).send('쿼리 실행 오류');
+    const duplicate = { error: true, msg: '이미 사용 중인 아이디입니다.' };
+    try {
+        const [rows] = await dbConn.execute('SELECT userid FROM user WHERE userid = ?', [userid]);
+        if (rows.length > 0) {
+            return res.render('register_res', duplicate);
+        }
+        await dbConn.execute(
+            'INSERT INTO user (userid, password, name, email, reg_date) VALUES (?, PASSWORD(?), ?, ?, NOW())',
+            [userid, passwd, name, email]
+        );
+        return res.render('register_res', { error: false, name });
+    } catch (err) {
+        if (err.code === 'ER_DUP_ENTRY') {
+            return res.render('register_res', duplicate);
+        }
+        console.error('회원가입 DB 오류:', err.code);
+        return res.status(500).send('쿼리 실행 오류');
     }
+});
+
+router.route('/login')
+.get((req, res) => res.render('login'))
+.post(async (req, res) => {
+    const { userid, passwd } = req.body ?? {};
+    if (![userid, passwd].every(value => typeof value === 'string' && value.trim())) {
+        return res.status(400).send('필수값이 입력되지 않았습니다.');
+    }
+
+    try {
+        const [rows] = await dbConn.execute(
+            'SELECT userid, name FROM user WHERE userid = ? AND password = PASSWORD(?)',
+            [userid, passwd]
+        );
+        if (rows.length === 0) {
+            return res.status(401).render('login_res', { error: true });
+        }
+
+        await new Promise((resolve, reject) => {
+            req.session.regenerate(err => err ? reject(err) : resolve());
+        });
+        const user = rows[0];
+        req.session.userid = user.userid;
+        req.session.name = user.name;
+        return res.render('login_res', { error: false, name: user.name });
+    } catch (err) {
+        console.error('로그인 오류:', err.code);
+        return res.status(500).send('로그인 처리 중 오류가 발생했습니다.');
+    }
+});
+
+router.get('/info', (req, res) => {
+    const { userid, name } = req.session;
+    if (!userid) {
+        return res.status(401).type('text').send('로그인이 필요합니다.');
+    }
+    return res.type('text').send('사용자 정보: ' + userid + ' / ' + name);
 });
 
 module.exports = router;

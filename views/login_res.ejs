@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>로그인 결과</title>
+</head>
+<body>
+    <h1>로그인 결과</h1>
+    <% if (error) { %>
+        <p>아이디 또는 비밀번호가 일치하지 않습니다.</p>
+        <a href="/users/login">다시 로그인</a>
+    <% } else { %>
+        <p><%= name %>님, 로그인했습니다.</p>
+        <a href="/users/info">사용자 정보</a>
+        <a href="/board/write">글쓰기</a>
+    <% } %>
+</body>
+</html>
