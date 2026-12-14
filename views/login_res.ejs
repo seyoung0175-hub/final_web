@@ -4,16 +4,44 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>로그인 결과</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            min-height: 100dvh;
+            box-sizing: border-box;
+            padding: 16px;
+            display: grid;
+            place-items: center;
+        }
+
+        .login-card {
+            box-sizing: border-box;
+            width: 100%;
+            max-width: 380px;
+            padding: clamp(16px, 5vw, 28px);
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 14px;
+            box-shadow: 0 6px 20px rgb(0 0 0 / 10%);
+        }
+
+        .login-card h1 {
+            margin-top: 0;
+        }
+    </style>
 </head>
 <body>
-    <h1>로그인 결과</h1>
-    <% if (error) { %>
-        <p>아이디 또는 비밀번호가 일치하지 않습니다.</p>
-        <a href="/users/login">다시 로그인</a>
-    <% } else { %>
-        <p><%= name %>님, 로그인했습니다.</p>
-        <a href="/users/info">사용자 정보</a>
-        <a href="/board/write">글쓰기</a>
-    <% } %>
+    <main class="login-card">
+        <h1>로그인 결과</h1>
+        <% if (error) { %>
+            <p>아이디 또는 비밀번호가 일치하지 않습니다.</p>
+            <a href="/users/login">다시 로그인</a>
+        <% } else { %>
+            <p><%= name %>님, 로그인했습니다.</p>
+            <a href="/users/info">사용자 정보</a>
+            <a href="/board/write">글쓰기</a>
+        <% } %>
+    </main>
 </body>
 </html>
