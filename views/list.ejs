@@ -11,6 +11,21 @@
             justify-content: space-between;
             gap: 12px;
         }
+
+        .board-table {
+            border-collapse: collapse;
+        }
+
+        .board-table th,
+        .board-table td {
+            padding: 8px 12px;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .board-table th,
+        .board-table .number-cell {
+            text-align: center;
+        }
     </style>
 </head>
 <body>
@@ -20,18 +35,18 @@
             <button type="submit">로그아웃</button>
         </form>
     </header>
-    <table>
+    <table class="board-table">
         <thead>
             <tr><th>번호</th><th>작성자</th><th>제목</th><th>작성일</th><th>조회</th></tr>
         </thead>
         <tbody>
             <% for (const post of rows) { %>
                 <tr>
-                    <td><%= post.idx %></td>
+                    <td class="number-cell"><%= post.idx %></td>
                     <td><%= post.author %></td>
                     <td><a href="/board/view/<%= post.idx %>?page=<%= page %>"><%= post.title %></a></td>
                     <td><%= post.reg_date %></td>
-                    <td><%= post.hit %></td>
+                    <td class="number-cell"><%= post.hit %></td>
                 </tr>
             <% } %>
             <% if (rows.length === 0) { %>
