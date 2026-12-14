@@ -9,10 +9,24 @@
     <h1>로그인</h1>
     <form action="/users/login" method="post">
         <p><label>아이디 <input name="userid" autocomplete="username" required></label></p>
-        <p><label>암호 <input type="password" name="passwd" autocomplete="current-password" required></label></p>
+        <p>
+            <label for="passwd">암호</label>
+            <input id="passwd" type="password" name="passwd" autocomplete="current-password" required>
+            <button type="button" id="toggle-password" aria-label="암호 보기">👁</button>
+        </p>
         <button type="reset">초기화</button>
         <button type="submit">로그인</button>
     </form>
     <p><a href="/users/reg">회원가입</a></p>
+    <script>
+        const passwordInput = document.getElementById('passwd');
+        const togglePassword = document.getElementById('toggle-password');
+
+        togglePassword.addEventListener('click', () => {
+            const isHidden = passwordInput.type === 'password';
+            passwordInput.type = isHidden ? 'text' : 'password';
+            togglePassword.setAttribute('aria-label', isHidden ? '암호 숨기기' : '암호 보기');
+        });
+    </script>
 </body>
 </html>
