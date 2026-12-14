@@ -60,6 +60,14 @@ router.route('/login')
     }
 });
 
+router.post('/logout', (req, res, next) => {
+    req.session.destroy(err => {
+        if (err) return next(err);
+        res.clearCookie('connect.sid');
+        return res.redirect(303, '/users/login');
+    });
+});
+
 router.get('/info', (req, res) => {
     const { userid, name } = req.session;
     if (!userid) {
