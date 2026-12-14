@@ -4,6 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>글 보기</title>
+    <style>
+        .post-body {
+            box-sizing: border-box;
+            max-width: 860px;
+            min-height: 260px;
+            margin-top: 16px;
+            padding: 20px;
+            border: 1px solid #ccc;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .post-actions {
+            margin-top: 8px;
+        }
+
+        .post-actions a + a {
+            margin-left: 8px;
+        }
+    </style>
 </head>
 <body>
     <h1>글 보기</h1>
@@ -12,12 +33,14 @@
         <tr><th scope="row">제목</th><td><%= post.title %></td></tr>
         <tr><th scope="row">작성일</th><td><%= post.reg_date %></td></tr>
         <tr><th scope="row">조회수</th><td><%= post.hit %></td></tr>
-        <tr><th scope="row">내용</th><td style="white-space: pre-wrap"><%= post.content %></td></tr>
     </table>
-    <p><a href="/board/list/<%= page %>">목록</a>
-    <% if (isOwner) { %>
-        <a href="/board/edit/<%= post.idx %>?page=<%= page %>">수정</a>
-        <a href="/board/del/<%= post.idx %>?page=<%= page %>">삭제</a>
-    <% } %></p>
+    <article class="post-body"><%= post.content %></article>
+    <nav class="post-actions" aria-label="게시글 메뉴">
+        <a href="/board/list/<%= page %>">목록</a>
+        <% if (isOwner) { %>
+            <a href="/board/edit/<%= post.idx %>?page=<%= page %>">수정</a>
+            <a href="/board/del/<%= post.idx %>?page=<%= page %>">삭제</a>
+        <% } %>
+    </nav>
 </body>
 </html>
