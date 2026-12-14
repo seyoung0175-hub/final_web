@@ -48,7 +48,7 @@ router.route('/write')
         'INSERT INTO board (userid, title, content, hit, reg_date, reg_ip) VALUES (?, ?, ?, 0, NOW(), ?)',
         [req.session.userid, title, content, '']
     );
-    return res.render('write_res', { error: false });
+    return res.redirect(303, '/board/list');
 });
 
 router.get('/list{/:page}', async (req, res) => {
@@ -84,7 +84,7 @@ router.route('/edit/:idx')
         [title, content, req.params.idx, req.session.userid]
     );
     if (result.affectedRows === 0) return res.status(404).send('게시글을 찾을 수 없습니다.');
-    return res.render('edit_res');
+    return res.redirect(303, `/board/list/${res.locals.page}`);
 });
 
 router.route('/del/:idx')
@@ -93,7 +93,7 @@ router.route('/del/:idx')
 .post(async (req, res) => {
     const [result] = await dbConn.execute('DELETE FROM board WHERE idx = ? AND userid = ?', [req.params.idx, req.session.userid]);
     if (result.affectedRows === 0) return res.status(404).send('게시글을 찾을 수 없습니다.');
-    return res.render('del_res');
+    return res.redirect(303, `/board/list/${res.locals.page}`);
 });
 
 router.use((err, req, res, next) => {
