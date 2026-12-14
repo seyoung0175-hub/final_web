@@ -53,7 +53,7 @@ router.route('/login')
         const user = rows[0];
         req.session.userid = user.userid;
         req.session.name = user.name;
-        return res.render('login_res', { error: false, name: user.name });
+        return res.redirect(303, '/board/list');
     } catch (err) {
         console.error('로그인 오류:', err.code);
         return res.status(500).send('로그인 처리 중 오류가 발생했습니다.');

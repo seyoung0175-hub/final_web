@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>게시판</title>
+</head>
+<body>
+    <h1>게시판</h1>
+    <table>
+        <thead>
+            <tr><th>번호</th><th>작성자</th><th>제목</th><th>작성일</th><th>조회</th></tr>
+        </thead>
+        <tbody>
+            <% for (const post of rows) { %>
+                <tr>
+                    <td><%= post.idx %></td>
+                    <td><%= post.author %></td>
+                    <td><a href="/board/view/<%= post.idx %>?page=<%= page %>"><%= post.title %></a></td>
+                    <td><%= post.reg_date %></td>
+                    <td><%= post.hit %></td>
+                </tr>
+            <% } %>
+            <% if (rows.length === 0) { %>
+                <tr><td colspan="5">등록된 글이 없습니다.</td></tr>
+            <% } %>
+        </tbody>
+    </table>
+    <nav aria-label="게시판 이동">
+        <% if (page > 0) { %><a href="/board/list/<%= page - 1 %>">[이전]</a><% } %>
+        <a href="/board/write">[글쓰기]</a>
+        <% if (page < totalPages - 1) { %><a href="/board/list/<%= page + 1 %>">[다음]</a><% } %>
+    </nav>
+</body>
+</html>
