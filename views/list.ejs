@@ -5,6 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>게시판</title>
     <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            min-height: 100dvh;
+            box-sizing: border-box;
+            padding: 16px;
+            display: grid;
+            place-items: center;
+        }
+
+        .board-card {
+            box-sizing: border-box;
+            width: 100%;
+            max-width: 760px;
+            padding: clamp(16px, 5vw, 28px);
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 14px;
+            box-shadow: 0 6px 20px rgb(0 0 0 / 10%);
+        }
+
+        .board-card h1 {
+            margin-top: 0;
+        }
+
         .board-header {
             display: flex;
             align-items: center;
@@ -12,7 +37,12 @@
             gap: 12px;
         }
 
+        .board-table-scroll {
+            overflow-x: auto;
+        }
+
         .board-table {
+            width: 100%;
             border-collapse: collapse;
         }
 
@@ -22,6 +52,10 @@
             border-bottom: 1px solid #ccc;
         }
 
+        .board-card nav {
+            margin-top: 12px;
+        }
+
         .board-table th,
         .board-table .number-cell {
             text-align: center;
@@ -29,35 +63,39 @@
     </style>
 </head>
 <body>
-    <header class="board-header">
-        <h1>게시판</h1>
-        <form action="/users/logout" method="post">
-            <button type="submit">로그아웃</button>
-        </form>
-    </header>
-    <table class="board-table">
-        <thead>
-            <tr><th>번호</th><th>작성자</th><th>제목</th><th>작성일</th><th>조회</th></tr>
-        </thead>
-        <tbody>
-            <% for (const post of rows) { %>
-                <tr>
-                    <td class="number-cell"><%= post.idx %></td>
-                    <td><%= post.author %></td>
-                    <td><a href="/board/view/<%= post.idx %>?page=<%= page %>"><%= post.title %></a></td>
-                    <td><%= post.reg_date %></td>
-                    <td class="number-cell"><%= post.hit %></td>
-                </tr>
-            <% } %>
-            <% if (rows.length === 0) { %>
-                <tr><td colspan="5">등록된 글이 없습니다.</td></tr>
-            <% } %>
-        </tbody>
-    </table>
-    <nav aria-label="게시판 이동">
-        <% if (page > 0) { %><a href="/board/list/<%= page - 1 %>">[이전]</a><% } %>
-        <a href="/board/write">[글쓰기]</a>
-        <% if (page < totalPages - 1) { %><a href="/board/list/<%= page + 1 %>">[다음]</a><% } %>
-    </nav>
+    <main class="board-card">
+        <header class="board-header">
+            <h1>게시판</h1>
+            <form action="/users/logout" method="post">
+                <button type="submit">로그아웃</button>
+            </form>
+        </header>
+        <div class="board-table-scroll" role="region" aria-label="게시글 목록" tabindex="0">
+            <table class="board-table">
+                <thead>
+                    <tr><th>번호</th><th>작성자</th><th>제목</th><th>작성일</th><th>조회</th></tr>
+                </thead>
+                <tbody>
+                    <% for (const post of rows) { %>
+                        <tr>
+                            <td class="number-cell"><%= post.idx %></td>
+                            <td><%= post.author %></td>
+                            <td><a href="/board/view/<%= post.idx %>?page=<%= page %>"><%= post.title %></a></td>
+                            <td><%= post.reg_date %></td>
+                            <td class="number-cell"><%= post.hit %></td>
+                        </tr>
+                    <% } %>
+                    <% if (rows.length === 0) { %>
+                        <tr><td colspan="5">등록된 글이 없습니다.</td></tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+        <nav aria-label="게시판 이동">
+            <% if (page > 0) { %><a href="/board/list/<%= page - 1 %>">[이전]</a><% } %>
+            <a href="/board/write">[글쓰기]</a>
+            <% if (page < totalPages - 1) { %><a href="/board/list/<%= page + 1 %>">[다음]</a><% } %>
+        </nav>
+    </main>
 </body>
 </html>
