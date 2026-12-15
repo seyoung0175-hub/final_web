@@ -29,11 +29,20 @@
 
         .login-card h1 {
             margin-top: 0;
+            color: white;
+        }
+
+        .login-field {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 2rem;
+            align-items: center;
+            gap: 8px;
         }
 
         .login-card input {
             box-sizing: border-box;
-            max-width: 60%;
+            width: 100%;
+            min-width: 0;
             padding: 4px 8px;
             color: #222;
             background-color: white;
@@ -55,10 +64,11 @@
     <main class="login-card">
         <h1>Login🔒</h1>
         <form action="/users/login" method="post">
-            <p><label>아이디 <input name="userid" placeholder="ID 입력" autocomplete="username" required></label></p>
-            <p>
-                <label for="passwd">암호</label>
-                <input id="passwd" type="password" name="passwd" placeholder="PW 입력" autocomplete="current-password" required>
+            <p class="login-field">
+                <input name="userid" aria-label="아이디" placeholder="ID 입력" autocomplete="username" required>
+            </p>
+            <p class="login-field">
+                <input id="passwd" type="password" name="passwd" aria-label="암호" placeholder="PW 입력" autocomplete="current-password" required>
                 <button type="button" id="toggle-password" aria-label="암호 보기">👁</button>
             </p>
             <button type="reset">초기화</button>
