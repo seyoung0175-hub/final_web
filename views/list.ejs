@@ -10,9 +10,7 @@
     <main class="page-card page-card--board">
         <header class="board-header">
             <h1>게시판</h1>
-            <form action="/users/logout" method="post">
-                <button type="submit">로그아웃</button>
-            </form>
+            <a href="/board/write">[글쓰기]</a>
         </header>
         <div class="board-table-scroll" role="region" aria-label="게시글 목록" tabindex="0">
             <table class="board-table">
@@ -37,7 +35,9 @@
         </div>
         <nav aria-label="게시판 이동">
             <% if (page > 0) { %><a href="/board/list/<%= page - 1 %>">[이전]</a><% } %>
-            <a href="/board/write">[글쓰기]</a>
+            <form action="/users/logout" method="post" style="display: inline">
+                <button type="submit">로그아웃</button>
+            </form>
             <% if (page < totalPages - 1) { %><a href="/board/list/<%= page + 1 %>">[다음]</a><% } %>
         </nav>
     </main>
