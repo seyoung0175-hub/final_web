@@ -4,14 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>글 삭제</title>
+    <link rel="stylesheet" href="/site.css">
 </head>
 <body>
-    <h1>글 삭제</h1>
-    <p>이 글을 삭제하시겠습니까?</p>
-    <p><%= post.title %></p>
-    <form action="/board/del/<%= post.idx %>?page=<%= page %>" method="post">
-        <button type="submit">삭제</button>
-        <a href="/board/view/<%= post.idx %>?page=<%= page %>">취소</a>
-    </form>
+    <main class="page-card">
+        <h1>글 삭제</h1>
+        <p>이 글을 삭제하시겠습니까?</p>
+        <p><%= post.title %></p>
+        <form action="/board/del/<%= post.idx %>?page=<%= page %>" method="post">
+            <button type="submit">삭제</button>
+            <a href="/board/view/<%= post.idx %>?page=<%= page %>">취소</a>
+        </form>
+    </main>
 </body>
 </html>

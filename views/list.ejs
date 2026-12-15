@@ -4,66 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>게시판</title>
-    <style>
-        body {
-            margin: 0;
-            min-height: 100vh;
-            min-height: 100dvh;
-            box-sizing: border-box;
-            padding: 16px;
-            display: grid;
-            place-items: center;
-        }
-
-        .board-card {
-            box-sizing: border-box;
-            width: 100%;
-            max-width: 760px;
-            padding: clamp(16px, 5vw, 28px);
-            background-color: white;
-            border: 1px solid #ddd;
-            border-radius: 14px;
-            box-shadow: 0 6px 20px rgb(0 0 0 / 10%);
-        }
-
-        .board-card h1 {
-            margin-top: 0;
-        }
-
-        .board-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-        }
-
-        .board-table-scroll {
-            overflow-x: auto;
-        }
-
-        .board-table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        .board-table th,
-        .board-table td {
-            padding: 8px 12px;
-            border-bottom: 1px solid #ccc;
-        }
-
-        .board-card nav {
-            margin-top: 12px;
-        }
-
-        .board-table th,
-        .board-table .number-cell {
-            text-align: center;
-        }
-    </style>
+    <link rel="stylesheet" href="/site.css">
 </head>
 <body>
-    <main class="board-card">
+    <main class="page-card page-card--board">
         <header class="board-header">
             <h1>게시판</h1>
             <form action="/users/logout" method="post">

@@ -1,0 +1,149 @@
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    box-sizing: border-box;
+    padding: 16px;
+    display: grid;
+    place-items: center;
+    font-family: system-ui, sans-serif;
+}
+
+.page-card {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 380px;
+    padding: clamp(16px, 5vw, 28px);
+    background: #2f7df4;
+    color: #07111f;
+    border: 1px solid #ddd;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgb(0 0 0 / 10%);
+    overflow-wrap: anywhere;
+}
+
+.page-card--editor {
+    max-width: 560px;
+}
+
+.page-card--board {
+    max-width: 760px;
+}
+
+.page-card h1 {
+    margin: 0 0 20px;
+    color: white;
+}
+
+.page-card a {
+    color: inherit;
+}
+
+.page-card button,
+.page-card input[type="submit"],
+.page-card input[type="reset"] {
+    padding: 4px 9px;
+    color: #07111f;
+    background: white;
+    border: 1px solid #767676;
+    border-radius: 6px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.page-card input:not([type="reset"], [type="submit"]),
+.page-card textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 4px 8px;
+    color: #222;
+    background: white;
+    border: 1px solid #767676;
+    border-radius: 6px;
+    font: inherit;
+}
+
+.page-card input::placeholder,
+.page-card textarea::placeholder {
+    color: #666;
+    opacity: 1;
+}
+
+.page-card textarea {
+    resize: vertical;
+}
+
+.login-field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 2rem;
+    align-items: center;
+    gap: 8px;
+}
+
+#toggle-password {
+    padding-inline: 0;
+}
+
+.form-table {
+    width: 100%;
+    border-spacing: 4px 8px;
+}
+
+.form-table label {
+    white-space: nowrap;
+}
+
+.board-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.board-table-scroll {
+    overflow-x: auto;
+    border-radius: 6px;
+    background: white;
+}
+
+.board-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.board-table th,
+.board-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #ccc;
+}
+
+.board-table th,
+.board-table .number-cell {
+    text-align: center;
+}
+
+.post-meta th {
+    text-align: left;
+    padding-right: 8px;
+}
+
+.post-body {
+    box-sizing: border-box;
+    min-height: 260px;
+    margin-top: 16px;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: white;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+.page-card nav {
+    margin-top: 12px;
+}
+
+.page-card nav a + a {
+    margin-left: 8px;
+}

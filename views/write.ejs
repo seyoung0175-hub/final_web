@@ -4,64 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>글쓰기</title>
-    <style>
-        body {
-            margin: 0;
-            min-height: 100vh;
-            min-height: 100dvh;
-            box-sizing: border-box;
-            padding: 16px;
-            display: grid;
-            place-items: center;
-        }
-
-        .write-card {
-            box-sizing: border-box;
-            width: 100%;
-            max-width: 560px;
-            padding: clamp(16px, 5vw, 28px);
-            background-color: white;
-            border: 1px solid #ddd;
-            border-radius: 14px;
-            box-shadow: 0 6px 20px rgb(0 0 0 / 10%);
-        }
-
-        .write-card h1 {
-            margin-top: 0;
-        }
-
-        .write-card table {
-            width: 100%;
-        }
-
-        .write-card input[type="text"],
-        .write-card textarea {
-            box-sizing: border-box;
-            width: 100%;
-            min-width: 0;
-        }
-
-        .write-card textarea {
-            resize: vertical;
-        }
-    </style>
+    <link rel="stylesheet" href="/site.css">
 </head>
 <body>
-    <main class="write-card">
+    <main class="page-card page-card--editor">
         <h1>글쓰기</h1>
         <form name="write" action="/board/write" method="post">
-            <table>
+            <table class="form-table">
                 <tr>
-                    <td>작성자</td>
-                    <td><input type="text" value="<%= userid %>" readonly></td>
+                    <td><label for="author">작성자</label></td>
+                    <td><input id="author" type="text" value="<%= userid %>" readonly></td>
                 </tr>
                 <tr>
-                    <td>제목:</td>
-                    <td><input type="text" name="title" maxlength="256" placeholder="제목 입력" required></td>
+                    <td><label for="title">제목:</label></td>
+                    <td><input id="title" type="text" name="title" maxlength="256" placeholder="제목 입력" required></td>
                 </tr>
                 <tr>
-                    <td>내용:</td>
-                    <td><textarea name="content" rows="10" cols="30" required></textarea> </td>
+                    <td><label for="content">내용:</label></td>
+                    <td><textarea id="content" name="content" rows="10" cols="30" required></textarea> </td>
                 </tr>
                 <tr>
                     <td colspan="2"><input type="reset" value="초기화"><input type="submit" value="글등록"></td>

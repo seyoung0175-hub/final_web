@@ -4,16 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>글 수정</title>
+    <link rel="stylesheet" href="/site.css">
 </head>
 <body>
-    <h1>글 수정</h1>
-    <% if (typeof msg !== 'undefined') { %><p role="alert"><%= msg %></p><% } %>
-    <form action="/board/edit/<%= post.idx %>?page=<%= page %>" method="post">
-        <p>작성자 <%= post.author %></p>
-        <p><label>제목 <input name="title" value="<%= post.title %>" maxlength="256" required></label></p>
-        <p><label>내용 <textarea name="content" rows="10" cols="30" required><%= post.content %></textarea></label></p>
-        <button type="submit">수정</button>
-        <a href="/board/view/<%= post.idx %>?page=<%= page %>">취소</a>
-    </form>
+    <main class="page-card page-card--editor">
+        <h1>글 수정</h1>
+        <% if (typeof msg !== 'undefined') { %><p role="alert"><%= msg %></p><% } %>
+        <form action="/board/edit/<%= post.idx %>?page=<%= page %>" method="post">
+            <p>작성자 <%= post.author %></p>
+            <p><label>제목 <input name="title" value="<%= post.title %>" maxlength="256" required></label></p>
+            <p><label>내용 <textarea name="content" rows="10" cols="30" required><%= post.content %></textarea></label></p>
+            <button type="submit">수정</button>
+            <a href="/board/view/<%= post.idx %>?page=<%= page %>">취소</a>
+        </form>
+    </main>
 </body>
 </html>

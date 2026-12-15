@@ -70,6 +70,9 @@ router.post('/logout', (req, res, next) => {
 
 router.get('/info', (req, res) => {
     const { userid, name } = req.session;
+    if (req.accepts(['text', 'html']) === 'html') {
+        return res.status(userid ? 200 : 401).render('info', { userid, name });
+    }
     if (!userid) {
         return res.status(401).type('text').send('로그인이 필요합니다.');
     }
