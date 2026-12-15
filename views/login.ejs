@@ -20,7 +20,8 @@
             width: 100%;
             max-width: 380px;
             padding: clamp(16px, 5vw, 28px);
-            background-color: white;
+            background-color: #2f7df4;
+            color: #07111f;
             border: 1px solid #ddd;
             border-radius: 14px;
             box-shadow: 0 6px 20px rgb(0 0 0 / 10%);
@@ -33,6 +34,20 @@
         .login-card input {
             box-sizing: border-box;
             max-width: 60%;
+            padding: 4px 8px;
+            color: #222;
+            background-color: white;
+            border: 1px solid #767676;
+            border-radius: 6px;
+        }
+
+        .login-card input::placeholder {
+            color: #666;
+            opacity: 1;
+        }
+
+        .login-card a {
+            color: inherit;
         }
     </style>
 </head>
@@ -40,10 +55,10 @@
     <main class="login-card">
         <h1>Login🔒</h1>
         <form action="/users/login" method="post">
-            <p><label>아이디 <input name="userid" autocomplete="username" required></label></p>
+            <p><label>아이디 <input name="userid" placeholder="ID 입력" autocomplete="username" required></label></p>
             <p>
                 <label for="passwd">암호</label>
-                <input id="passwd" type="password" name="passwd" autocomplete="current-password" required>
+                <input id="passwd" type="password" name="passwd" placeholder="PW 입력" autocomplete="current-password" required>
                 <button type="button" id="toggle-password" aria-label="암호 보기">👁</button>
             </p>
             <button type="reset">초기화</button>
